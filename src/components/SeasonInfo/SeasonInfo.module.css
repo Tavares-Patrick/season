@@ -1,0 +1,23 @@
+.container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.637) !important;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55) !important;
+}
+
+.textBox {
+  flex: 1;
+}
+
+.seasonTitle {
+  font-weight: 800;
+}
+
+.chip {
+  font-weight: 700;
+  padding: 8px 16px;
+}
