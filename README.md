@@ -1,69 +1,81 @@
-# React + TypeScript + Vite
+# Season — Interactive Season Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and TypeScript application that identifies the season associated with a selected calendar date and presents the result through an interactive visual interface. The project demonstrates date-based business logic, component composition, controlled inputs and state-driven visual changes using Material UI and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Date selection using a calendar input.
+- Approximate identification of the current and next season in the Southern Hemisphere.
+- Calendar-day countdown to the next seasonal transition.
+- Interactive gallery for spring, summer, autumn and winter.
+- Dynamic full-page background images and selected-season highlights.
+- Responsive gallery with Material UI grid breakpoints.
+- Clear action to reset the date and visual selection.
 
-## Expanding the ESLint configuration
+The interface is currently in Brazilian Portuguese.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech stack
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Technology | Purpose |
+| --- | --- |
+| React 19 | Component-based UI and state management |
+| TypeScript | Typed data models and component props |
+| Vite 7 | Development server and production build |
+| Material UI 7 | Layout, form inputs, cards and responsive grid |
+| date-fns | ISO date parsing and calendar-day calculations |
+| CSS Modules | Component-level styling |
+| ESLint | Static code analysis |
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Getting started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Install a Node.js version compatible with Vite 7 and npm, then run:
+
+```bash
+git clone https://github.com/Tavares-Patrick/season.git
+cd season
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL displayed by Vite (typically http://localhost:5173). Enter a date and select **Mostrar** to calculate the season, or select a gallery image to explore its visuals.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Available scripts
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Architecture
+
+```text
+src/
+├── App.tsx
+├── components/
+│   ├── DateForm/
+│   ├── SeasonGallerty/
+│   └── SeasonInfo/
+└── utils/
+    ├── seasons.ts
+    └── descriptions.ts
+public/
+└── images/
 ```
+
+The application stores the date and selected-season information in React state. A dedicated season utility uses date boundaries and calendar-day differences to derive the result, while the form, image gallery and information panel handle presentation and interactions independently.
+
+## Current limitations and future improvements
+
+- The season calculation uses fixed approximate Southern Hemisphere dates, not dynamically calculated astronomical equinoxes or solstices.
+- Manual gallery selection currently uses placeholder transition data when a date is selected; the date calculation is the source for the countdown.
+- Connect the existing season descriptions to the information panel.
+- Improve keyboard interaction for the gallery and add tests for date boundaries and year transitions.
+- Add verified screenshots and a live demo link.
+
+## Author
+
+**Patrick Tavares** — Front-End Developer
+
+[GitHub](https://github.com/Tavares-Patrick) · [LinkedIn](https://www.linkedin.com/in/patrick-tavares-62046a160/) · [Portfolio / TwoT](https://twot.com.br/)
